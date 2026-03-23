@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شركة الشمري للتوريد واللوجستيات</title>
+<style>
+/* التنسيق العام - خلفية كحلية */
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #001f3f;
+margin: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+min-height: 100vh;
+color: white;
+}
+
+nav {
+background-color: #00152b;
+width: 100%;
+padding: 15px 0;
+text-align: center;
+box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+position: sticky;
+top: 0;
+z-index: 1000;
+}
+
+nav button {
+background-color: #007bff;
+border: none;
+color: white;
+padding: 10px 20px;
+margin: 0 5px;
+cursor: pointer;
+border-radius: 5px;
+font-weight: bold;
+}
+
+.page { display: none; padding: 30px 15px; width: 90%; max-width: 500px; animation: fadeIn 0.4s; }
+.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* الكروت - خلفية بيضاء وكلام أسود */
+.card {
+background: white;
+padding: 30px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+text-align: center;
+color: #333;
+}
+
+.logistic-page { background: #e3f2fd; border: 2px solid #007bff; }
+
+input, select {
+width: 100%;
+padding: 12px;
+margin: 10px 0;
+border-radius: 8px;
+border: 1px solid #ccc;
+box-sizing: border-box;
+}
+
+.btn-action {
+background-color: #28a745;
+color: white;
+padding: 14px;
+border: none;
+width: 100%;
+border-radius: 8px;
+font-size: 16px;
+cursor: pointer;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<button onclick="showPage('home')">الرئيسية</button>
+<button onclick="showPage('login')">دخول</button>
+<button onclick="showPage('register')">تسجيل جديد</button>
+</nav>
+
+<div id="home" class="page active">
+<div class="card">
+<h1 style="color: #001f3f;">شركة الشمري للتوريد واللوجستيات</h1>
+<p>حلول متكاملة في التوريد والنقل والخدمات اللوجستية.</p>
+<div style="text-align: right; border-top: 1px solid #eee; margin-top: 20px; padding-top: 10px;">
+<p>📞 الجوال: 0502475072</p>
+<p>📧 daryalshmmary@gmail.com</p>
+</div>
+</div>
+</div>
+
+<div id="register" class="page">
+<div class="card">
+<h2>إنشاء حساب جديد</h2>
+<input type="text" id="regName" placeholder="الاسم الكامل">
+<input type="tel" id="regPhone" placeholder="رقم الهاتف">
+<input type="email" id="regEmail" placeholder="البريد الإلكتروني">
+<input type="password" placeholder="كلمة المرور">
+<button class="btn-action" onclick="handleRegister()">إتمام التسجيل</button>
+</div>
+</div>
+
+<div id="login" class="page">
+<div class="card">
+<h2>تسجيل الدخول</h2>
+<input type="text" id="loginUser" placeholder="اسم المستخدم">
+<input type="password" placeholder="كلمة المرور">
+<button class="btn-action" style="background:#007bff;" onclick="handleLogin()">دخول للنظام</button>
+</div>
+</div>
+
+<div id="logisticOrder" class="page">
+<div class="card logistic-page">
+<h2 style="color: #001f3f;">طلب لوجستيك جديد</h2>
+<form id="orderForm">
+<input type="text" name="cityFrom" placeholder="مدينة التحميل" required>
+<input type="text" name="cityTo" placeholder="مدينة التنزيل" required>
+<input type="number" name="weight" placeholder="الوزن التقريبي (طن)" required>
+<input type="text" name="duration" placeholder="خلال كم مراد توصيلها؟" required>
+<input type="file" name="photo" accept="image/*">
+<button type="button" class="btn-action" onclick="submitOrder()">إرسال الطلب وحفظه</button>
+</form>
+</div>
+</div>
+
+<script>
+// الرابط الذي أرسلته أنت
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwg7TJ8VBvq0q4XbPDRWmGq-7SN8oksHzdXfMWKmPe0Rv5BzrcOTG7yBg2x6q2aJMRNGQ/exec';
+
+function showPage(pageId) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById(pageId).classList.add('active');
+}
+
+function handleRegister() {
+alert("تم تسجيل حسابك بنجاح! يمكنك الآن الدخول.");
+showPage('login');
+}
+
+function handleLogin() {
+showPage('logisticOrder');
+}
+
+function submitOrder() {
+const form = document.getElementById('orderForm');
+const formData = new FormData(form);
+
+// إضافة بيانات المستخدم للطلب
+formData.append('regName', document.getElementById('regName').value || "ضيف");
+formData.append('regPhone', document.getElementById('regPhone').value || "غير مسجل");
+
+alert("جاري إرسال الطلب لجدول البيانات...");
+
+fetch(scriptURL, { method: 'POST', body: formData })
+.then(response => {
+alert('ممتاز! تم حفظ الطلب في Google Sheets وإرسال إشعار للمدير.');
+// فتح واتساب مباشرة
+window.open("https://wa.me/966502475072?text=تم إرسال طلب لوجستي جديد من الموقع");
+showPage('home');
+})
+.catch(error => {
+alert('حدث خطأ في الربط! تأكد من إعدادات النشر (Anyone) في جوجل.');
+});
+}
+</script>
+</body>
+</html>
